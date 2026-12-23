@@ -1,0 +1,315 @@
+/* ==========================================================================
+   지리산골 감국농부 — minimal interactive script
+   - 모바일 메뉴 토글
+   - 품종 탭 (varieties.html)
+   - 갤러리 슬라이더 (prev/next/dots/touch swipe)
+   - 라이트박스 (갤러리·게시글 사진 크게 보기)
+   - 맨 위로 버튼
+   External dependencies: none.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- 1. Mobile menu ---------- */
+  var header = document.querySelector('.site-header');
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('mobile-menu');
+  if (toggle && menu) {
+    var setMenu = function (open) {
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+      menu.hidden = !open;
+    };
+    toggle.addEventListener('click', function () {
+      setMenu(menu.hidden);
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !menu.hidden) {
+        setMenu(false);
+        toggle.focus();
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.hidden && header && !header.contains(e.target)) setMenu(false);
+    });
+    var mq = window.matchMedia('(min-width: 900px)');
+    var onMq = function (ev) {
+      if (ev.matches) setMenu(false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
+
+  /* ---------- 2. Tabs (varieties.html) ---------- */
+  var tabRoots = document.querySelectorAll('[data-tabs]');
+  Array.prototype.forEach.call(tabRoots, function (root) {
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+    if (!tabs.length) return;
+    var panels = tabs.map(function (t) {
+      return document.getElementById(t.getAttribute('aria-controls'));
+    });
+
+    function activate(tab, focus) {
+      tabs.forEach(function (t, i) {
+        var selected = t === tab;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.tabIndex = selected ? 0 : -1;
+        if (panels[i]) panels[i].hidden = !selected;
+      });
+      if (focus) tab.focus();
+      var key = tab.getAttribute('data-hash');
+      if (key && window.history && history.replaceState) {
+        try {
+          history.replaceState(null, '', '#' + key);
+        } catch (err) {
+          /* file:// 등에서 실패해도 무시 */
+        }
+      }
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        activate(tab, false);
+      });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          activate(next, true);
+        }
+      });
+    });
+
+    function fromHash() {
+      var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if (!h) return;
+      var match = tabs.filter(function (t) {
+        return t.id === 'tab-' + h || t.getAttribute('aria-controls') === 'panel-' + h;
+      })[0];
+      if (match) activate(match, false);
+    }
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+  });
+
+  /* ---------- 3. Gallery slider ---------- */
+  var sliders = document.querySelectorAll('[data-slider]');
+  Array.prototype.forEach.call(sliders, function (slider) {
+    var track = slider.querySelector('.slider-track');
+    if (!track) return;
+    var slides = Array.prototype.slice.call(track.children);
+    if (!slides.length) return;
+    var viewport = slider.querySelector('.slider-viewport');
+    var prevBtn = slider.querySelector('.slider-prev');
+    var nextBtn = slider.querySelector('.slider-next');
+    var dotsWrap = slider.querySelector('.slider-dots');
+    var currentEl = slider.querySelector('[data-current]');
+    var totalEl = slider.querySelector('[data-total]');
+    var index = 0;
+    var dots = [];
+
+    if (totalEl) totalEl.textContent = String(slides.length);
+
+    if (dotsWrap) {
+      slides.forEach(function (s, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'slider-dot';
+        b.setAttribute('aria-label', i + 1 + '번 사진 보기');
+        b.addEventListener('click', function () {
+          go(i);
+        });
+        dotsWrap.appendChild(b);
+        dots.push(b);
+      });
+    }
+
+    function go(n) {
+      index = (n + slides.length) % slides.length;
+      track.style.transform = 'translateX(-' + index * 100 + '%)';
+      slides.forEach(function (s, i) {
+        var active = i === index;
+        s.setAttribute('aria-hidden', active ? 'false' : 'true');
+        var openBtn = s.querySelector('.slide-open');
+        if (openBtn) openBtn.tabIndex = active ? 0 : -1;
+      });
+      /* 현재 보이는 슬라이드와 양옆 슬라이드 사진은 미리 불러와 빈 화면을 막는다 */
+      [index, (index + 1) % slides.length, (index - 1 + slides.length) % slides.length].forEach(function (i) {
+        var simg = slides[i].querySelector('img');
+        if (simg && simg.getAttribute('loading') !== 'eager') {
+          simg.setAttribute('loading', 'eager');
+        }
+      });
+      dots.forEach(function (d, i) {
+        d.setAttribute('aria-current', i === index ? 'true' : 'false');
+      });
+      if (currentEl) currentEl.textContent = String(index + 1);
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', function () { go(index - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function () { go(index + 1); });
+
+    /* Touch / pen swipe */
+    var startX = null;
+    var startY = null;
+    if (viewport) {
+      viewport.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse') return;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      viewport.addEventListener('pointerup', function (e) {
+        if (startX === null) return;
+        var dx = e.clientX - startX;
+        var dy = e.clientY - startY;
+        startX = null;
+        startY = null;
+        if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) {
+          go(dx < 0 ? index + 1 : index - 1);
+        }
+      });
+      viewport.addEventListener('pointercancel', function () {
+        startX = null;
+        startY = null;
+      });
+    }
+
+    slider.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        go(index - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        go(index + 1);
+      }
+    });
+
+    go(0);
+  });
+
+  /* ---------- 4. Lightbox ---------- */
+  (function initLightbox() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('[data-lightbox-src]'));
+    if (!items.length) return;
+
+    var modal = document.createElement('div');
+    modal.className = 'lightbox';
+    modal.hidden = true;
+    modal.innerHTML =
+      '<div class="lightbox-backdrop" data-lb-close></div>' +
+      '<div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="사진 크게 보기">' +
+        '<button type="button" class="lightbox-close" data-lb-close aria-label="닫기">' +
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+        '</button>' +
+        '<figure class="lightbox-figure">' +
+          '<img class="lightbox-img" alt="">' +
+          '<figcaption class="lightbox-caption"></figcaption>' +
+        '</figure>' +
+        '<div class="lightbox-bar">' +
+          '<button type="button" class="lightbox-nav" data-lb-prev aria-label="이전 사진">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>' +
+          '</button>' +
+          '<p class="lightbox-counter" aria-live="polite"><span data-lb-current>1</span> / <span data-lb-total>1</span></p>' +
+          '<button type="button" class="lightbox-nav" data-lb-next aria-label="다음 사진">' +
+            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>' +
+          '</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modal);
+
+    var img = modal.querySelector('.lightbox-img');
+    var caption = modal.querySelector('.lightbox-caption');
+    var counterCur = modal.querySelector('[data-lb-current]');
+    var counterTotal = modal.querySelector('[data-lb-total]');
+    var closeBtn = modal.querySelector('.lightbox-close');
+    var prevBtn = modal.querySelector('[data-lb-prev]');
+    var nextBtn = modal.querySelector('[data-lb-next]');
+    var current = 0;
+    var lastFocus = null;
+
+    function render(i) {
+      current = (i + items.length) % items.length;
+      var el = items[current];
+      img.src = el.getAttribute('data-lightbox-src') || '';
+      var innerImg = el.querySelector('img');
+      img.alt = el.getAttribute('data-lightbox-alt') || (innerImg ? innerImg.alt : '');
+      var cap = el.getAttribute('data-lightbox-caption') || '';
+      caption.textContent = cap;
+      caption.hidden = !cap;
+      counterCur.textContent = String(current + 1);
+      counterTotal.textContent = String(items.length);
+    }
+
+    function open(i) {
+      lastFocus = document.activeElement;
+      render(i);
+      modal.hidden = false;
+      document.body.classList.add('no-scroll');
+      closeBtn.focus();
+    }
+
+    function close() {
+      modal.hidden = true;
+      document.body.classList.remove('no-scroll');
+      img.removeAttribute('src');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+
+    items.forEach(function (el, i) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        open(i);
+      });
+    });
+    Array.prototype.forEach.call(modal.querySelectorAll('[data-lb-close]'), function (b) {
+      b.addEventListener('click', close);
+    });
+    prevBtn.addEventListener('click', function () { render(current - 1); });
+    nextBtn.addEventListener('click', function () { render(current + 1); });
+
+    document.addEventListener('keydown', function (e) {
+      if (modal.hidden) return;
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      } else if (e.key === 'ArrowLeft') {
+        render(current - 1);
+      } else if (e.key === 'ArrowRight') {
+        render(current + 1);
+      } else if (e.key === 'Tab') {
+        var focusables = modal.querySelectorAll('button');
+        var first = focusables[0];
+        var last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  })();
+
+  /* ---------- 5. Back to top ---------- */
+  var toTop = document.querySelector('.to-top');
+  if (toTop) {
+    var updateTop = function () {
+      toTop.hidden = window.scrollY < 600;
+    };
+    updateTop();
+    window.addEventListener('scroll', updateTop, { passive: true });
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    });
+  }
+})();

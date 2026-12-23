@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xn--439axzs4gvtp.com/sitemap.xml
