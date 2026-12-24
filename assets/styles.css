@@ -1958,6 +1958,7 @@ a.post-notice:active { transform: scale(.995); }
   display: grid;
   gap: clamp(18px, 2.2vw, 24px);
   grid-template-columns: 1fr;
+  align-items: start;
 }
 @media (min-width: 640px) and (max-width: 1079px) {
   .pr-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
