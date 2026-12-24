@@ -247,6 +247,8 @@
       caption.hidden = !cap;
       counterCur.textContent = String(current + 1);
       counterTotal.textContent = String(items.length);
+      modal.classList.toggle('lightbox-zoom', el.getAttribute('data-lightbox-zoom') === 'true');
+      modal.classList.remove('is-zoomed');
     }
 
     function open(i) {
@@ -259,10 +261,16 @@
 
     function close() {
       modal.hidden = true;
+      modal.classList.remove('is-zoomed');
       document.body.classList.remove('no-scroll');
       img.removeAttribute('src');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
+
+    img.addEventListener('click', function () {
+      if (!modal.classList.contains('lightbox-zoom')) return;
+      modal.classList.toggle('is-zoomed');
+    });
 
     items.forEach(function (el, i) {
       el.addEventListener('click', function (e) {
@@ -300,7 +308,39 @@
     });
   })();
 
-  /* ---------- 5. Back to top ---------- */
+  /* ---------- 5. Jump pills (top80) ---------- */
+  var jumpNav = document.querySelector('[data-jump-nav]');
+  if (jumpNav) {
+    var jumpLinks = Array.prototype.slice.call(jumpNav.querySelectorAll('a[href^="#"]'));
+    var jumpTargets = jumpLinks.map(function (a) {
+      return { link: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
+    }).filter(function (t) { return t.el; });
+    if (jumpTargets.length) {
+      var setJumpCurrent = function () {
+        var y = window.scrollY + 170;
+        var currentTarget = jumpTargets[0];
+        jumpTargets.forEach(function (t) {
+          if (t.el.getBoundingClientRect().top + window.scrollY <= y) currentTarget = t;
+        });
+        jumpTargets.forEach(function (t) {
+          if (t === currentTarget) t.link.setAttribute('aria-current', 'true');
+          else t.link.removeAttribute('aria-current');
+        });
+      };
+      var jumpTicking = false;
+      window.addEventListener('scroll', function () {
+        if (jumpTicking) return;
+        jumpTicking = true;
+        window.requestAnimationFrame(function () {
+          jumpTicking = false;
+          setJumpCurrent();
+        });
+      }, { passive: true });
+      setJumpCurrent();
+    }
+  }
+
+  /* ---------- 6. Back to top ---------- */
   var toTop = document.querySelector('.to-top');
   if (toTop) {
     var updateTop = function () {
