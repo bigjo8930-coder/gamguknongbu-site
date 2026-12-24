@@ -322,6 +322,11 @@
         jumpTargets.forEach(function (t) {
           if (t.el.getBoundingClientRect().top + window.scrollY <= y) currentTarget = t;
         });
+        /* 맨 아래에 닿으면 마지막 품종군을 표시 */
+        var docEl = document.documentElement;
+        if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 4) {
+          currentTarget = jumpTargets[jumpTargets.length - 1];
+        }
         jumpTargets.forEach(function (t) {
           if (t === currentTarget) t.link.setAttribute('aria-current', 'true');
           else t.link.removeAttribute('aria-current');
