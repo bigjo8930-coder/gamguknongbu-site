@@ -1953,7 +1953,7 @@ a.post-notice:active { transform: scale(.995); }
   .pr-yt-banner-btn { flex: 1 1 100%; }
 }
 
-/* PR videos — 1 featured 16:9 card + 3 Shorts (9:16) */
+/* PR videos — 1 featured 16:9 card + 4 Shorts (9:16) */
 .pr-video-grid {
   display: grid;
   gap: clamp(18px, 2.2vw, 24px);
@@ -2022,25 +2022,14 @@ a.post-notice:active { transform: scale(.995); }
 .pr-video-actions .btn { min-height: 44px; padding: 0 18px; font-size: .9rem; }
 .pr-video-card-shorts .pr-video-actions { margin-top: auto; padding-top: 8px; }
 .pr-video-card-shorts .pr-video-actions .btn { width: 100%; }
-/* Tablet: wide card spans both columns, first two Shorts sit side by side,
-   and the last Shorts card runs full-width horizontally so no orphan card is left. */
+/* Tablet: wide card spans both columns and the 4 Shorts form a balanced 2×2 grid */
 @media (min-width: 640px) and (max-width: 1023px) {
   .pr-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .pr-video-grid .pr-video-card-wide { grid-column: 1 / -1; }
-  .pr-video-card-shorts:last-child {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
-    align-items: stretch;
-  }
-  .pr-video-card-shorts:last-child .pr-shorts-stage { align-items: center; }
-  .pr-video-card-shorts:last-child .pr-video-frame { max-width: 250px; }
-  .pr-video-card-shorts:last-child .pr-video-body { justify-content: center; }
-  .pr-video-card-shorts:last-child .pr-video-actions { margin-top: 0; }
 }
-/* Desktop: featured 16:9 card full-width (video left, copy right) + 3 balanced Shorts columns */
+/* Desktop: featured 16:9 card full-width (video left, copy right) + 4 balanced Shorts columns */
 @media (min-width: 1024px) {
-  .pr-video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .pr-video-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
   .pr-video-grid .pr-video-card-wide {
     grid-column: 1 / -1;
     display: grid;
@@ -2050,6 +2039,8 @@ a.post-notice:active { transform: scale(.995); }
   .pr-video-card-wide .pr-video-frame { width: 100%; }
   .pr-video-card-wide .pr-video-frame video { object-fit: contain; }
   .pr-video-card-wide .pr-video-body { justify-content: center; }
+  .pr-video-card-shorts .pr-shorts-stage { padding: 18px 14px; }
+  .pr-video-card-shorts .pr-video-body { padding: clamp(16px, 1.8vw, 22px); }
 }
 
 .pr-lyrics {
