@@ -1953,12 +1953,14 @@ a.post-notice:active { transform: scale(.995); }
   .pr-yt-banner-btn { flex: 1 1 100%; }
 }
 
-/* PR videos — 1 featured 16:9 card + 4 Shorts (9:16) */
+/* PR videos — 6 videos in a zero-orphan 2 + 4 layout
+   Row 1: logo song 16:9 + logo song 9:16 shorts (side by side on desktop)
+   Row 2: story shorts series 1–4 (4 cols desktop · 2×2 tablet · 1 col mobile) */
 .pr-video-grid {
   display: grid;
   gap: clamp(18px, 2.2vw, 24px);
   grid-template-columns: 1fr;
-  align-items: start;
+  align-items: stretch;
 }
 .pr-video-card {
   display: flex;
@@ -2022,23 +2024,71 @@ a.post-notice:active { transform: scale(.995); }
 .pr-video-actions .btn { min-height: 44px; padding: 0 18px; font-size: .9rem; }
 .pr-video-card-shorts .pr-video-actions { margin-top: auto; padding-top: 8px; }
 .pr-video-card-shorts .pr-video-actions .btn { width: 100%; }
-/* Tablet: wide card spans both columns and the 4 Shorts form a balanced 2×2 grid */
-@media (min-width: 640px) and (max-width: 1023px) {
-  .pr-video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
-  .pr-video-grid .pr-video-card-wide { grid-column: 1 / -1; }
+/* Row 2 subheading — story shorts series */
+.pr-series-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 20px;
+  margin-top: clamp(30px, 4.2vw, 48px);
+  margin-bottom: clamp(16px, 2vw, 20px);
+  padding-top: clamp(20px, 2.6vw, 28px);
+  border-top: 1px solid var(--line);
 }
-/* Desktop: featured 16:9 card full-width (video left, copy right) + 4 balanced Shorts columns */
-@media (min-width: 1024px) {
-  .pr-video-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: stretch; }
-  .pr-video-grid .pr-video-card-wide {
-    grid-column: 1 / -1;
+.pr-series-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(1.12rem, 1.8vw, 1.34rem);
+  font-weight: 800;
+  letter-spacing: -.015em;
+  line-height: 1.4;
+}
+.pr-series-title::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 4px rgba(232, 201, 122, .28);
+}
+.pr-series-desc { color: var(--muted); font-size: .92rem; line-height: 1.65; text-wrap: pretty; }
+
+/* Tablet (640–1023): Story Shorts series forms a balanced 2×2 grid */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .pr-video-grid-series { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* Row 1: 9:16 logo song sits beside its copy on tablet so the card stays compact */
+  .pr-video-grid-logos .pr-video-card-shorts {
     display: grid;
-    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
     align-items: stretch;
   }
-  .pr-video-card-wide .pr-video-frame { width: 100%; }
-  .pr-video-card-wide .pr-video-frame video { object-fit: contain; }
-  .pr-video-card-wide .pr-video-body { justify-content: center; }
+  .pr-video-grid-logos .pr-video-card-shorts .pr-shorts-stage { align-items: center; }
+  .pr-video-grid-logos .pr-video-card-shorts .pr-frame-9x16 { max-width: 230px; }
+  .pr-video-grid-logos .pr-video-card-shorts .pr-video-body { justify-content: center; }
+  .pr-video-grid-logos .pr-video-card-shorts .pr-video-actions { margin-top: 0; }
+}
+
+/* Desktop (≥1024): Row 1 = 16:9 logo song (1.55fr) + 9:16 logo song (1fr) paired side by side;
+   Row 2 = Story Shorts series in a 4-column equal-height row */
+@media (min-width: 1024px) {
+  .pr-video-grid-logos {
+    container-type: inline-size;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  }
+  /* the 9:16 logo-song stage matches the 16:9 frame height of the wide card exactly */
+  .pr-video-grid-logos .pr-shorts-stage {
+    height: calc((100cqw - clamp(18px, 2.2vw, 24px)) * 1.55 / 2.55 * 9 / 16);
+    flex: 0 0 auto;
+  }
+  .pr-video-grid-logos .pr-shorts-stage .pr-frame-9x16 {
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+  }
+  .pr-video-grid-series { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .pr-video-card-shorts .pr-shorts-stage { padding: 18px 14px; }
   .pr-video-card-shorts .pr-video-body { padding: clamp(16px, 1.8vw, 22px); }
 }
