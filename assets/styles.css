@@ -1098,7 +1098,7 @@ a.post-notice:active { transform: scale(.995); }
 }
 .top80-lead {
   color: #DDE9DF;
-  max-width: 680px;
+  max-width: 720px;
   font-size: 1.03rem;
   line-height: 1.8;
   text-wrap: pretty;
@@ -1166,6 +1166,7 @@ a.post-notice:active { transform: scale(.995); }
 }
 
 #parts, .top80-part { scroll-margin-top: 142px; }
+.top80-inner, .top80-groups { max-width: 920px; margin-inline: auto; }
 .top80-groups { display: grid; gap: clamp(44px, 6vw, 68px); }
 .top80-group { display: grid; gap: clamp(20px, 3vw, 30px); }
 .top80-group-head {
