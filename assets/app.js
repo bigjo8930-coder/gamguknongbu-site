@@ -345,6 +345,120 @@
     }
   }
 
+  /* ---------- 7. Opinion archive filters (opinion.html) ---------- */
+  var opAuthorView = document.querySelector('[data-opinion-author-view]');
+  if (opAuthorView) {
+    var opCards = Array.prototype.slice.call(document.querySelectorAll('.op-card'));
+    opCards.forEach(function (c) { c._opHome = c.parentElement; });
+    var opLatestView = document.querySelector('[data-opinion-latest-view]');
+    var opAuthorBlocks = Array.prototype.slice.call(document.querySelectorAll('.op-author-block'));
+    var opMediaButtons = Array.prototype.slice.call(document.querySelectorAll('[data-media-filter]'));
+    var opAuthorSelect = document.querySelector('[data-author-filter]');
+    var opSearch = document.querySelector('[data-opinion-search]');
+    var opViewButtons = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
+    var opCount = document.querySelector('[data-opinion-count]');
+    var opEmpty = document.querySelector('[data-opinion-empty]');
+    var opReset = document.querySelector('[data-opinion-reset]');
+    var opState = { media: 'all', author: 'all', query: '', view: 'author' };
+
+    var opNorm = function (s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); };
+    opCards.forEach(function (c) { c._opSearch = opNorm(c.getAttribute('data-search')); });
+    var opSortedCards = opCards.slice().sort(function (a, b) {
+      var ka = a.getAttribute('data-sort') || '';
+      var kb = b.getAttribute('data-sort') || '';
+      if (ka === kb) return 0;
+      return ka < kb ? 1 : -1;
+    });
+
+    var opApplyView = function () {
+      if (!opLatestView) return;
+      if (opState.view === 'latest') {
+        opSortedCards.forEach(function (c) { opLatestView.appendChild(c); });
+        opAuthorView.hidden = true;
+        opLatestView.hidden = false;
+      } else {
+        opCards.forEach(function (c) { c._opHome.appendChild(c); });
+        opAuthorView.hidden = false;
+        opLatestView.hidden = true;
+      }
+    };
+
+    var opApplyFilter = function () {
+      var q = opNorm(opState.query);
+      var visible = 0;
+      opCards.forEach(function (c) {
+        var ok = (opState.media === 'all' || c.getAttribute('data-media') === opState.media) &&
+          (opState.author === 'all' || c.getAttribute('data-author') === opState.author) &&
+          (!q || c._opSearch.indexOf(q) !== -1);
+        c.hidden = !ok;
+        if (ok) visible += 1;
+      });
+      if (opState.view === 'author') {
+        opAuthorBlocks.forEach(function (block) {
+          var any = false;
+          Array.prototype.forEach.call(block.querySelectorAll('.op-card'), function (c) {
+            if (!c.hidden) any = true;
+          });
+          block.hidden = !any;
+        });
+      }
+      if (opCount) opCount.textContent = '현재 ' + visible + '건 표시';
+      if (opEmpty) opEmpty.hidden = visible !== 0;
+      if (opReset) {
+        var active = opState.media !== 'all' || opState.author !== 'all' || q !== '' || opState.view !== 'author';
+        opReset.hidden = !active;
+      }
+    };
+
+    opMediaButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        opState.media = btn.getAttribute('data-media-filter');
+        opMediaButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        opApplyFilter();
+      });
+    });
+    if (opAuthorSelect) {
+      opAuthorSelect.addEventListener('change', function () {
+        opState.author = opAuthorSelect.value;
+        opApplyFilter();
+      });
+    }
+    if (opSearch) {
+      opSearch.addEventListener('input', function () {
+        opState.query = opSearch.value;
+        opApplyFilter();
+      });
+    }
+    opViewButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        opState.view = btn.getAttribute('data-view');
+        opViewButtons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        opApplyView();
+        opApplyFilter();
+      });
+    });
+    if (opReset) {
+      opReset.addEventListener('click', function () {
+        opState.media = 'all';
+        opState.author = 'all';
+        opState.query = '';
+        opState.view = 'author';
+        opMediaButtons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-media-filter') === 'all' ? 'true' : 'false');
+        });
+        if (opAuthorSelect) opAuthorSelect.value = 'all';
+        if (opSearch) opSearch.value = '';
+        opViewButtons.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-view') === 'author' ? 'true' : 'false');
+        });
+        opApplyView();
+        opApplyFilter();
+      });
+    }
+    opApplyView();
+    opApplyFilter();
+  }
+
   /* ---------- 6. Back to top ---------- */
   var toTop = document.querySelector('.to-top');
   if (toTop) {
