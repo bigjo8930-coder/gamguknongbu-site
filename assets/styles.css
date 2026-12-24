@@ -234,6 +234,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-weight: 600;
   color: #2B342E;
   text-decoration: none;
+  white-space: nowrap;
   touch-action: manipulation;
   transition: background-color .18s ease-out, color .18s ease-out;
 }
@@ -291,6 +292,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .nav-desktop { display: flex; }
   .nav-toggle { display: none; }
   .mobile-menu { display: none !important; }
+}
+/* 5-item desktop nav: tighten spacing on narrow desktop widths so nothing collides */
+@media (min-width: 900px) and (max-width: 1080px) {
+  .header-inner { gap: 8px; }
+  .brand { font-size: .96rem; gap: 8px; }
+  .nav-desktop { gap: 0; }
+  .nav-link { padding: 0 10px; font-size: .89rem; }
 }
 
 /* ---------- Hero ---------- */
@@ -1355,6 +1363,155 @@ a.post-notice:active { transform: scale(.995); }
 @media (max-width: 640px) {
   .contact-actions.contact-actions-top80 { flex-direction: column; align-items: stretch; }
   .contact-actions.contact-actions-top80 .btn { flex: 0 0 auto; width: 100%; }
+}
+
+/* ---------- Writings / articles page ---------- */
+.articles-head {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 420px at 88% -20%, rgba(232, 201, 122, .20), transparent 62%),
+    linear-gradient(160deg, var(--forest) 0%, var(--forest-deep) 100%);
+  color: #fff;
+  padding-block: clamp(44px, 7vw, 78px);
+}
+.articles-head .kicker { color: var(--gold-light); }
+.articles-head h1 {
+  font-size: clamp(1.85rem, 4.6vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -.03em;
+  line-height: 1.22;
+  margin-bottom: 14px;
+  text-wrap: balance;
+}
+.articles-lead {
+  color: #DDE9DF;
+  max-width: 720px;
+  font-size: 1.03rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.articles-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.articles-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .20);
+  font-size: .9rem;
+  font-weight: 600;
+  color: #EAF2EC;
+  white-space: nowrap;
+}
+.articles-stat strong { color: var(--gold-light); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.articles-intro, .articles-list, .articles-author { max-width: 920px; margin-inline: auto; }
+.articles-note { margin-bottom: clamp(22px, 3vw, 30px); background: #fff; }
+.articles-list { display: grid; gap: clamp(18px, 2.6vw, 26px); }
+.article-card {
+  display: grid;
+  gap: 14px;
+  padding: clamp(22px, 3.2vw, 36px);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: clamp(18px, 2.4vw, 26px);
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 92px;
+}
+.article-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: .84rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.article-index {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--gold);
+  margin-right: 2px;
+}
+.article-top .dot { color: #B4BDB6; }
+.article-season { background: var(--sage); color: var(--forest); }
+.article-series { line-height: 1.5; }
+.article-card h2 {
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.38;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.article-summary {
+  max-width: 740px;
+  color: #34403A;
+  font-size: .98rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+.article-quote {
+  max-width: 740px;
+  margin: 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--gold-light);
+  background: var(--cream);
+  border-radius: 0 12px 12px 0;
+  font-family: var(--font-serif);
+  font-size: .95rem;
+  line-height: 1.7;
+  color: #334038;
+  text-wrap: pretty;
+}
+.article-quote cite {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.article-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.article-source { font-size: .86rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.article-source strong { color: var(--ink); font-weight: 700; }
+.article-foot .btn { min-height: 44px; padding: 0 18px; font-size: .92rem; }
+
+.articles-author {
+  margin-top: clamp(26px, 4vw, 40px);
+  padding: clamp(20px, 3vw, 28px);
+  background: var(--sage);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+.articles-author-label {
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.articles-author-name { font-size: 1.1rem; font-weight: 800; color: var(--ink); }
+.articles-author-name span { font-size: .88rem; font-weight: 600; color: var(--muted); }
+.articles-author-bio { margin-top: 6px; color: var(--muted); font-size: .92rem; line-height: 1.75; text-wrap: pretty; }
+
+@media (max-width: 560px) {
+  .article-foot { align-items: stretch; }
+  .article-foot .btn { width: 100%; }
 }
 
 /* ---------- Responsive gutters ---------- */
