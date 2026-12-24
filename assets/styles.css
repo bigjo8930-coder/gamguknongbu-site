@@ -598,6 +598,29 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .site-footer { background: var(--slate); color: #DCE5DD; padding-block: 44px 28px; }
 .footer-grid { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px 40px; }
 .footer-brand { font-weight: 800; color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+.footer-brand-col { min-width: 0; }
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .16), 0 10px 24px rgba(0, 0, 0, .28);
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: transform .15s ease-out, box-shadow .18s ease-out;
+}
+.footer-logo img { width: 200px; max-width: 100%; height: auto; }
+.footer-logo:active { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) {
+  .footer-logo:hover { box-shadow: 0 0 0 1px rgba(232, 201, 122, .7), 0 12px 28px rgba(0, 0, 0, .36); }
+}
+@media (max-width: 560px) {
+  .footer-logo { padding: 9px 13px; border-radius: 12px; }
+  .footer-logo img { width: 178px; }
+}
 .footer-addr, .footer-etc { font-size: .9rem; color: #AEB9B0; }
 .footer-etc { margin-top: 4px; font-variant-numeric: tabular-nums; }
 .footer-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; }
