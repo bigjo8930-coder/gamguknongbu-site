@@ -459,6 +459,71 @@
     opApplyFilter();
   }
 
+  /* ---------- 8. PR Center filter tabs (pr.html) ---------- */
+  var prRoot = document.querySelector('[data-pr-tabs]');
+  if (prRoot) {
+    var prTabs = Array.prototype.slice.call(prRoot.querySelectorAll('[data-pr-filter]'));
+    var prSections = Array.prototype.slice.call(document.querySelectorAll('.pr-block[data-pr-section]'));
+    var prFilters = ['all', 'videos', 'news', 'materials'];
+
+    var prApply = function (filter, updateHash) {
+      if (prFilters.indexOf(filter) === -1) filter = 'all';
+      prTabs.forEach(function (t) {
+        var on = t.getAttribute('data-pr-filter') === filter;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+      });
+      prSections.forEach(function (sec) {
+        sec.hidden = filter !== 'all' && sec.getAttribute('data-pr-section') !== filter;
+      });
+      if (updateHash && window.history && history.replaceState) {
+        try {
+          history.replaceState(null, '', filter === 'all' ? location.pathname + location.search : '#' + filter);
+        } catch (err) {
+          /* file:// 등에서 실패해도 무시 */
+        }
+      }
+    };
+
+    var prScrollToSection = function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      window.requestAnimationFrame(function () {
+        el.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      });
+    };
+
+    prTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () {
+        prApply(tab.getAttribute('data-pr-filter'), true);
+      });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = prTabs[(i + 1) % prTabs.length];
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = prTabs[(i - 1 + prTabs.length) % prTabs.length];
+        else if (e.key === 'Home') next = prTabs[0];
+        else if (e.key === 'End') next = prTabs[prTabs.length - 1];
+        if (next) {
+          e.preventDefault();
+          prApply(next.getAttribute('data-pr-filter'), true);
+          next.focus();
+        }
+      });
+    });
+
+    var prFromHash = function () {
+      var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+      if (h === 'videos' || h === 'news' || h === 'materials') {
+        prApply(h, false);
+        prScrollToSection(h);
+      } else if (!h) {
+        prApply('all', false);
+      }
+    };
+    prFromHash();
+    window.addEventListener('hashchange', prFromHash);
+  }
+
   /* ---------- 6. Back to top ---------- */
   var toTop = document.querySelector('.to-top');
   if (toTop) {
