@@ -2,7 +2,7 @@
    지리산골 감국농부 — minimal interactive script
    - 모바일 메뉴 토글
    - 품종 탭 (varieties.html)
-   - 갤러리 슬라이더 (prev/next/dots/touch swipe)
+   - 갤러리 슬라이더 (prev/next/dots/touch swipe, 4초 자동 슬라이드쇼 + 일시정지/재생)
    - 라이트박스 (갤러리·게시글 사진 크게 보기)
    - 맨 위로 버튼
    External dependencies: none.
@@ -11,6 +11,14 @@
   'use strict';
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* 라이트박스가 열린 동안 갤러리 자동 슬라이드쇼를 잠시 멈춘다 */
+  var lightboxOpen = false;
+  var lightboxWatchers = [];
+  function setLightboxOpen(open) {
+    lightboxOpen = open;
+    lightboxWatchers.forEach(function (fn) { fn(open); });
+  }
 
   /* ---------- 1. Mobile menu ---------- */
   var header = document.querySelector('.site-header');
@@ -114,8 +122,16 @@
     var dotsWrap = slider.querySelector('.slider-dots');
     var currentEl = slider.querySelector('[data-current]');
     var totalEl = slider.querySelector('[data-total]');
+    var counterEl = slider.querySelector('.slider-counter');
     var index = 0;
     var dots = [];
+    var AUTO_MS = 4000;
+    var autoTimer = null;
+    var paused = reduceMotion.matches; /* 모션 줄이기 설정이면 자동 시작 안 함(직접 재생 가능) */
+    var pausedByUser = false;
+    var holding = { hover: false, focus: false, touch: false, lightbox: false };
+    var autoplayBtn = null;
+    var autoplayText = null;
 
     if (totalEl) totalEl.textContent = String(slides.length);
 
@@ -131,6 +147,54 @@
         dotsWrap.appendChild(b);
         dots.push(b);
       });
+    }
+
+    /* 자동 슬라이드쇼 토글 버튼을 카운터 옆에 붙인다 */
+    if (counterEl && counterEl.parentNode) {
+      var controls = document.createElement('div');
+      controls.className = 'slider-controls';
+      counterEl.parentNode.insertBefore(controls, counterEl);
+      controls.appendChild(counterEl);
+
+      autoplayBtn = document.createElement('button');
+      autoplayBtn.type = 'button';
+      autoplayBtn.className = 'slider-autoplay';
+      autoplayBtn.setAttribute('aria-pressed', 'false');
+      autoplayBtn.setAttribute('aria-label', '자동 슬라이드쇼 일시정지');
+      autoplayBtn.innerHTML =
+        '<svg class="sa-icon sa-icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>' +
+        '<svg class="sa-icon sa-icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.86l10.2-6.4a1 1 0 0 0 0-1.72L9.5 4.74A1 1 0 0 0 8 5.6z"/></svg>' +
+        '<span class="slider-autoplay-text"></span>';
+      autoplayText = autoplayBtn.querySelector('.slider-autoplay-text');
+      controls.appendChild(autoplayBtn);
+    }
+
+    function renderAutoplay() {
+      if (!autoplayBtn) return;
+      autoplayBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      autoplayBtn.setAttribute('aria-label', paused ? '자동 슬라이드쇼 재생' : '자동 슬라이드쇼 일시정지');
+      if (autoplayText) autoplayText.textContent = paused ? '일시정지됨' : '자동 재생 중';
+    }
+
+    function stopAuto() {
+      if (autoTimer !== null) {
+        window.clearTimeout(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    function isAutoHeld() {
+      if (paused || document.hidden) return true;
+      return holding.hover || holding.focus || holding.touch || holding.lightbox;
+    }
+
+    function scheduleAuto() {
+      stopAuto();
+      if (isAutoHeld()) return;
+      autoTimer = window.setTimeout(function () {
+        autoTimer = null;
+        go(index + 1); /* go()가 다시 4초 타이머를 건다 */
+      }, AUTO_MS);
     }
 
     function go(n) {
@@ -153,10 +217,93 @@
         d.setAttribute('aria-current', i === index ? 'true' : 'false');
       });
       if (currentEl) currentEl.textContent = String(index + 1);
+      scheduleAuto(); /* 이동할 때마다 4초 타이머를 새로 시작해 두 번 건너뛰지 않게 한다 */
     }
 
     if (prevBtn) prevBtn.addEventListener('click', function () { go(index - 1); });
     if (nextBtn) nextBtn.addEventListener('click', function () { go(index + 1); });
+
+    if (autoplayBtn) {
+      autoplayBtn.addEventListener('click', function () {
+        paused = !paused;
+        pausedByUser = paused;
+        renderAutoplay();
+        scheduleAuto();
+      });
+    }
+
+    /* 사진 영역에 마우스를 올리면 멈추고, 벗어나면 다시 4초부터 */
+    if (viewport) {
+      viewport.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        holding.hover = true;
+        stopAuto();
+      });
+      viewport.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        holding.hover = false;
+        scheduleAuto();
+      });
+    }
+
+    /* 키보드로 안쪽에 포커스가 머무는 동안 멈춘다(마우스 클릭 포커스는 제외) */
+    slider.addEventListener('focusin', function (e) {
+      var keyboard = true;
+      try { keyboard = e.target.matches(':focus-visible'); } catch (err) { keyboard = true; }
+      holding.focus = keyboard;
+      if (keyboard) stopAuto();
+      else scheduleAuto();
+    });
+    slider.addEventListener('focusout', function (e) {
+      if (!holding.focus) return;
+      if (e.relatedTarget && slider.contains(e.relatedTarget)) return;
+      holding.focus = false;
+      scheduleAuto();
+    });
+
+    /* 손가락으로 만지거나 스와이프하는 동안 멈춘다 */
+    if (viewport) {
+      viewport.addEventListener('pointerdown', function (e) {
+        if (e.pointerType === 'mouse') return;
+        holding.touch = true;
+        stopAuto();
+      });
+      ['pointerup', 'pointercancel'].forEach(function (evt) {
+        viewport.addEventListener(evt, function (e) {
+          if (e.pointerType === 'mouse') return;
+          holding.touch = false;
+          scheduleAuto();
+        });
+      });
+    }
+
+    /* 브라우저 탭이 가려지면 멈추고 돌아오면 다시 4초부터 */
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stopAuto();
+      else scheduleAuto();
+    });
+
+    /* 라이트박스가 열려 있는 동안 멈춘다 */
+    lightboxWatchers.push(function (open) {
+      holding.lightbox = open;
+      if (open) stopAuto();
+      else scheduleAuto();
+    });
+    if (lightboxOpen) { holding.lightbox = true; stopAuto(); }
+
+    /* 모션 줄이기 설정이 바뀌면 자동 재생 상태를 따라간다 */
+    var onReduceChange = function () {
+      if (reduceMotion.matches) {
+        paused = true;
+        pausedByUser = false;
+      } else if (!pausedByUser) {
+        paused = false;
+      }
+      renderAutoplay();
+      scheduleAuto();
+    };
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onReduceChange);
+    else if (reduceMotion.addListener) reduceMotion.addListener(onReduceChange);
 
     /* Touch / pen swipe */
     var startX = null;
@@ -193,6 +340,7 @@
       }
     });
 
+    renderAutoplay();
     go(0);
   });
 
@@ -256,6 +404,7 @@
       render(i);
       modal.hidden = false;
       document.body.classList.add('no-scroll');
+      setLightboxOpen(true);
       closeBtn.focus();
     }
 
@@ -265,6 +414,7 @@
       document.body.classList.remove('no-scroll');
       img.removeAttribute('src');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
+      setLightboxOpen(false);
     }
 
     img.addEventListener('click', function () {
