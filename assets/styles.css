@@ -2341,3 +2341,42 @@ a.post-notice:active { transform: scale(.995); }
   .pr-asset-actions { width: 100%; }
   .pr-asset-actions .btn { flex: 1 1 100%; }
 }
+
+/* ---------- Footer SNS bar (restored 2026-12-25) ---------- */
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.footer-sns { display: flex; align-items: center; gap: 12px; }
+.footer-sns a {
+  --sns-bg: #9BA09C;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--sns-bg);
+  color: #151A16;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: background-color .18s var(--ease), transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.footer-sns a svg { width: 21px; height: 21px; }
+.footer-sns a .footer-sns-blogtext { fill: var(--sns-bg); }
+@media (hover: hover) and (pointer: fine) {
+  .footer-sns a:hover {
+    --sns-bg: #EEF4EE;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, .3);
+  }
+}
+.footer-sns a:active { transform: scale(.96); }
+.footer-sns a:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 50%; }
+@media (max-width: 640px) {
+  .footer-bottom { flex-direction: column; justify-content: center; text-align: center; }
+  .footer-sns { width: 100%; justify-content: center; gap: 14px; }
+}
