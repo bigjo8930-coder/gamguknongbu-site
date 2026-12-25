@@ -1024,6 +1024,43 @@ a.post-notice:active { transform: scale(.995); }
 .post-hero-text > * + * { margin-top: 1.1em; }
 .post-hero-text p { margin: 0; }
 
+/* Post 5 — tall portrait hero, wide photo break and 2-up portrait pair */
+.post-hero-tall img { max-width: 220px; }
+.post-wide .photo-open img { aspect-ratio: auto; }
+.post-wide figcaption, .post-figure-pair figcaption { color: var(--muted); font-size: .84rem; line-height: 1.5; margin-top: 8px; }
+.post-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.post-figure-pair figure { margin: 0; min-width: 0; }
+.post-figure-pair .photo-open img { aspect-ratio: 4 / 5; object-fit: cover; }
+.post-list { display: grid; gap: 8px; }
+.post-list li { position: relative; padding-left: 20px; }
+.post-list li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); }
+.post-list strong { color: var(--forest); font-weight: 800; }
+
+.post-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-bottom: 18px; }
+.post-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1 1 240px;
+  max-width: 420px;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease);
+}
+.post-nav-next { margin-left: auto; text-align: right; align-items: flex-end; }
+.post-nav-link:active { transform: scale(.99); }
+@media (hover: hover) and (pointer: fine) {
+  .post-nav-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .post-nav-link:hover .post-nav-title { color: var(--forest); }
+}
+.post-nav-dir { font-size: .8rem; font-weight: 700; letter-spacing: .02em; color: var(--gold); }
+.post-nav-title { font-size: .98rem; font-weight: 700; line-height: 1.5; color: var(--ink); text-wrap: balance; transition: color .18s ease-out; }
+
 .photo-grid-post { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 4px; }
 @media (min-width: 560px) { .photo-grid-post { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 900px) { .photo-grid-post { grid-template-columns: repeat(3, 1fr); } }
