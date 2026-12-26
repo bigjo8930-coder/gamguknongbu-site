@@ -383,10 +383,16 @@
     var nextBtn = modal.querySelector('[data-lb-next]');
     var current = 0;
     var lastFocus = null;
+    /* 활성 탭 패널 안의 사진만 라이트박스 대상으로 삼는다 (hidden 패널 제외) */
+    var visibleItems = items;
+    function shownItems() {
+      var list = items.filter(function (el) { return !el.closest('[hidden]'); });
+      return list.length ? list : items;
+    }
 
     function render(i) {
-      current = (i + items.length) % items.length;
-      var el = items[current];
+      current = (i + visibleItems.length) % visibleItems.length;
+      var el = visibleItems[current];
       img.src = el.getAttribute('data-lightbox-src') || '';
       var innerImg = el.querySelector('img');
       img.alt = el.getAttribute('data-lightbox-alt') || (innerImg ? innerImg.alt : '');
@@ -394,7 +400,7 @@
       caption.textContent = cap;
       caption.hidden = !cap;
       counterCur.textContent = String(current + 1);
-      counterTotal.textContent = String(items.length);
+      counterTotal.textContent = String(visibleItems.length);
       modal.classList.toggle('lightbox-zoom', el.getAttribute('data-lightbox-zoom') === 'true');
       modal.classList.remove('is-zoomed');
     }
@@ -422,10 +428,11 @@
       modal.classList.toggle('is-zoomed');
     });
 
-    items.forEach(function (el, i) {
+    items.forEach(function (el) {
       el.addEventListener('click', function (e) {
         e.preventDefault();
-        open(i);
+        visibleItems = shownItems();
+        open(visibleItems.indexOf(el));
       });
     });
     Array.prototype.forEach.call(modal.querySelectorAll('[data-lb-close]'), function (b) {
