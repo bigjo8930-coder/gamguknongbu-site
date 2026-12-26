@@ -2017,10 +2017,11 @@ a.post-notice:active { transform: scale(.995); }
   .pr-yt-banner-btn { flex: 1 1 100%; }
 }
 
-/* PR videos — 7 videos in a zero-orphan 2 + 1-featured + 4 layout
+/* PR videos — 8 videos in a zero-orphan 2 + 1-featured + 1-featured + 4 layout
    Row 1: logo song 16:9 + logo song 9:16 shorts (side by side on desktop)
-   Row 2: featured holiday card (Story Shorts 5탄) — horizontal split on ≥768px
-   Row 3: story shorts series 1–4 (4 cols desktop · 2×2 tablet · 1 col mobile) */
+   Row 2: featured pink card (Story Shorts 6탄) — horizontal split on ≥768px
+   Row 3: featured holiday card (Story Shorts 5탄) — horizontal split on ≥768px
+   Row 4: story shorts series 1–4 (4 cols desktop · 2×2 tablet · 1 col mobile) */
 .pr-video-grid {
   display: grid;
   gap: clamp(18px, 2.2vw, 24px);
@@ -2217,6 +2218,47 @@ a.post-notice:active { transform: scale(.995); }
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-xmas:hover { background: linear-gradient(160deg, #1F4A2E 0%, #102319 100%); box-shadow: 0 10px 26px rgba(23, 58, 36, .34); }
+}
+
+/* Featured story card — Story Shorts 6탄 (Pink Gujeolcho) */
+.pr-video-card-feature.pr-feature-pink {
+  border-color: rgba(214, 106, 152, .42);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(255, 172, 210, .26), transparent 70%),
+    linear-gradient(180deg, #FFF9FB 0%, #FFF1F6 100%);
+}
+.pr-feature-pink .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(255, 172, 210, .36), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(232, 201, 122, .18), transparent 72%),
+    linear-gradient(165deg, #3B2034 0%, #24121E 55%, #150B13 100%);
+}
+.pr-pink-eyebrow {
+  color: #FF9EC8;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-pink {
+  gap: 5px;
+  background: linear-gradient(135deg, #FFD3E6 0%, #FF9EC8 100%);
+  color: #6E1F45;
+  letter-spacing: .02em;
+}
+.pr-badge-pink .icon { color: #A62A62; }
+.pr-feature-pink .pr-feature-facts li {
+  border-color: rgba(214, 106, 152, .3);
+  color: #7A2850;
+}
+.btn-pink {
+  background: linear-gradient(160deg, #C2407E 0%, #96295C 100%);
+  color: #FFF3F8;
+  border-color: rgba(255, 172, 210, .65);
+  box-shadow: 0 8px 22px rgba(150, 41, 92, .28);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-pink:hover { background: linear-gradient(160deg, #AE3470 0%, #7C204C 100%); box-shadow: 0 10px 26px rgba(150, 41, 92, .34); }
 }
 @media (max-width: 767px) {
   .pr-video-card-feature .pr-video-actions .btn { width: 100%; }
