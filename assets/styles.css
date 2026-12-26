@@ -2690,3 +2690,44 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .clip-link:hover { background: var(--forest); border-color: var(--forest); color: #fff; }
 }
+
+/* Featured story card — Story Shorts 7탄 (White Gujeolcho · white & deep green & gold) */
+.pr-video-card-feature.pr-feature-white {
+  border-color: rgba(31, 74, 46, .34);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(232, 201, 122, .26), transparent 70%),
+    linear-gradient(180deg, #FFFDF7 0%, #F4F2E7 100%);
+}
+.pr-feature-white .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(255, 255, 255, .26), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(232, 201, 122, .26), transparent 72%),
+    linear-gradient(165deg, #1F4A2E 0%, #143322 55%, #0B1A11 100%);
+}
+.pr-white-eyebrow {
+  color: #1F4A2E;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-white {
+  gap: 5px;
+  background: linear-gradient(135deg, #2E6444 0%, #1F4A2E 100%);
+  color: #FBF7EA;
+  letter-spacing: .02em;
+}
+.pr-badge-white .icon { color: #E8C97A; }
+.pr-feature-white .pr-feature-facts li {
+  border-color: rgba(31, 74, 46, .28);
+  color: #1F4A2E;
+}
+.btn-white {
+  background: linear-gradient(160deg, #2C6444 0%, #1B4029 100%);
+  color: #FFF9E8;
+  border-color: rgba(214, 178, 94, .62);
+  box-shadow: 0 8px 22px rgba(20, 52, 32, .28);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-white:hover { background: linear-gradient(160deg, #24553A 0%, #143322 100%); box-shadow: 0 10px 26px rgba(20, 52, 32, .34); }
+}
