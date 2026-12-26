@@ -2731,3 +2731,51 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .btn-white:hover { background: linear-gradient(160deg, #24553A 0%, #143322 100%); box-shadow: 0 10px 26px rgba(20, 52, 32, .34); }
 }
+
+/* Featured story card — Story Shorts 8탄 / DAY 01 of 30 (Deep Forest Green #1F4A2E · Champagne Gold #D4AF37) */
+.pr-video-card-feature.pr-feature-day01 {
+  border-color: rgba(212, 175, 55, .55);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(212, 175, 55, .22), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(31, 74, 46, .18), transparent 72%),
+    linear-gradient(160deg, #1F4A2E 0%, #173B25 55%, #0F2C1C 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(15, 44, 28, .30);
+}
+.pr-feature-day01 .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(212, 175, 55, .30), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(212, 175, 55, .18), transparent 72%),
+    linear-gradient(165deg, #173B25 0%, #0E2618 55%, #081810 100%);
+}
+.pr-day01-eyebrow {
+  color: #D4AF37;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-day01 {
+  gap: 5px;
+  background: linear-gradient(135deg, #E7CC7A 0%, #D4AF37 100%);
+  color: #1F4A2E;
+  letter-spacing: .02em;
+}
+.pr-badge-day01 .icon { color: #1F4A2E; }
+.pr-feature-day01 .pr-video-body h3 { color: #FCF6E1; }
+.pr-feature-day01 .pr-video-body .pr-video-desc { color: rgba(252, 246, 225, .88); }
+.pr-feature-day01 .pr-video-meta > span:not(.pr-badge) { color: rgba(252, 246, 225, .72); }
+.pr-feature-day01 .pr-feature-facts li {
+  border-color: rgba(212, 175, 55, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F6E7B8;
+}
+.btn-day01 {
+  background: linear-gradient(160deg, #E7CC7A 0%, #D4AF37 100%);
+  color: #1F4A2E;
+  font-weight: 800;
+  border-color: rgba(255, 236, 170, .8);
+  box-shadow: 0 8px 22px rgba(8, 24, 16, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-day01:hover { background: linear-gradient(160deg, #F0D98E 0%, #DDBB47 100%); box-shadow: 0 10px 26px rgba(8, 24, 16, .46); }
+}
