@@ -2788,3 +2788,51 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .btn-day01:hover { background: linear-gradient(160deg, #F0D98E 0%, #DDBB47 100%); box-shadow: 0 10px 26px rgba(8, 24, 16, .46); }
 }
+
+/* Featured story card — Story Shorts 9탄 (Winter Solitude · Deep Slate #2B3642 · Deep Green #1F4A2E · Champagne Gold #E6C675) */
+.pr-video-card-feature.pr-feature-winter {
+  border-color: rgba(230, 198, 117, .5);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(230, 198, 117, .22), transparent 70%),
+    radial-gradient(460px 300px at 0% 100%, rgba(31, 74, 46, .42), transparent 72%),
+    linear-gradient(158deg, #2B3642 0%, #22303A 48%, #16241F 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(20, 32, 38, .34);
+}
+.pr-feature-winter .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(230, 198, 117, .26), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(31, 74, 46, .42), transparent 72%),
+    linear-gradient(165deg, #33414F 0%, #233039 55%, #121C20 100%);
+}
+.pr-winter-eyebrow {
+  color: #E6C675;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-winter {
+  gap: 5px;
+  background: linear-gradient(135deg, #F1DBA0 0%, #D9B75C 100%);
+  color: #1E2A33;
+  letter-spacing: .02em;
+}
+.pr-badge-winter .icon { color: #1E2A33; }
+.pr-feature-winter .pr-video-body h3 { color: #FAF7F0; }
+.pr-feature-winter .pr-video-body .pr-video-desc { color: rgba(250, 247, 240, .88); }
+.pr-feature-winter .pr-video-meta > span:not(.pr-badge) { color: rgba(250, 247, 240, .72); }
+.pr-feature-winter .pr-feature-facts li {
+  border-color: rgba(230, 198, 117, .45);
+  background: rgba(255, 255, 255, .07);
+  color: #F4E6BD;
+}
+.btn-winter {
+  background: linear-gradient(160deg, #F1DBA0 0%, #D9B75C 100%);
+  color: #1E2A33;
+  font-weight: 800;
+  border-color: rgba(255, 240, 200, .8);
+  box-shadow: 0 8px 22px rgba(12, 22, 28, .4);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-winter:hover { background: linear-gradient(160deg, #F6E4B2 0%, #E2C36C 100%); box-shadow: 0 10px 26px rgba(12, 22, 28, .48); }
+}
