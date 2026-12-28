@@ -2932,3 +2932,51 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .btn-gwanghallu:hover { background: linear-gradient(160deg, #F7E5B4 0%, #E0BC4C 100%); box-shadow: 0 10px 26px rgba(8, 16, 14, .46); }
 }
+
+/* Featured story card — 특별편 · 농부님 응원 (Deep Forest Green #1F4A2E · Champagne Gold #E8CF8A) */
+.pr-video-card-feature.pr-feature-blackbean {
+  border-color: rgba(232, 207, 138, .55);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(232, 207, 138, .24), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(31, 74, 46, .20), transparent 72%),
+    linear-gradient(160deg, #214E31 0%, #173C26 55%, #0C2416 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(12, 36, 22, .32);
+}
+.pr-feature-blackbean .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(232, 207, 138, .32), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(232, 207, 138, .16), transparent 72%),
+    linear-gradient(165deg, #1B4429 0%, #103019 55%, #081A0F 100%);
+}
+.pr-blackbean-eyebrow {
+  color: #E8CF8A;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-blackbean {
+  gap: 5px;
+  background: linear-gradient(135deg, #F4E2AF 0%, #D9BC6A 100%);
+  color: #173C26;
+  letter-spacing: .02em;
+}
+.pr-badge-blackbean .icon { color: #173C26; }
+.pr-feature-blackbean .pr-video-body h3 { color: #FDF8E8; }
+.pr-feature-blackbean .pr-video-body .pr-video-desc { color: rgba(253, 248, 232, .88); }
+.pr-feature-blackbean .pr-video-meta > span:not(.pr-badge) { color: rgba(253, 248, 232, .72); }
+.pr-feature-blackbean .pr-feature-facts li {
+  border-color: rgba(232, 207, 138, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F8ECC4;
+}
+.btn-blackbean {
+  background: linear-gradient(160deg, #F4E2AF 0%, #D9BC6A 100%);
+  color: #173C26;
+  font-weight: 800;
+  border-color: rgba(255, 242, 196, .8);
+  box-shadow: 0 8px 22px rgba(8, 24, 16, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-blackbean:hover { background: linear-gradient(160deg, #F8EAC2 0%, #E3C97C 100%); box-shadow: 0 10px 26px rgba(8, 24, 16, .46); }
+}
