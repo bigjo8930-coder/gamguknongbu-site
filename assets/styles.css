@@ -2980,3 +2980,51 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .btn-blackbean:hover { background: linear-gradient(160deg, #F8EAC2 0%, #E3C97C 100%); box-shadow: 0 10px 26px rgba(8, 24, 16, .46); }
 }
+
+/* Featured story card — 겨울 베란다 일기 (Cool Slate #1E293B · Warm Deep Green · Champagne Gold #E6C675) */
+.pr-video-card-feature.pr-feature-plant {
+  border-color: rgba(230, 198, 117, .55);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(230, 198, 117, .20), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(58, 110, 84, .32), transparent 72%),
+    linear-gradient(160deg, #243549 0%, #1E293B 50%, #16241F 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(18, 30, 34, .34);
+}
+.pr-feature-plant .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(230, 198, 117, .26), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(70, 128, 96, .30), transparent 72%),
+    linear-gradient(165deg, #283A4E 0%, #1B2A3B 55%, #11201B 100%);
+}
+.pr-plant-eyebrow {
+  color: #E6C675;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-plant {
+  gap: 5px;
+  background: linear-gradient(135deg, #F2E0AE 0%, #D9BA68 100%);
+  color: #1B2A3B;
+  letter-spacing: .02em;
+}
+.pr-badge-plant .icon { color: #1B2A3B; }
+.pr-feature-plant .pr-video-body h3 { color: #F6F2E4; }
+.pr-feature-plant .pr-video-body .pr-video-desc { color: rgba(246, 242, 228, .88); }
+.pr-feature-plant .pr-video-meta > span:not(.pr-badge) { color: rgba(246, 242, 228, .72); }
+.pr-feature-plant .pr-feature-facts li {
+  border-color: rgba(230, 198, 117, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #EFE3C2;
+}
+.btn-plant {
+  background: linear-gradient(160deg, #F2E0AE 0%, #D9BA68 100%);
+  color: #1B2A3B;
+  font-weight: 800;
+  border-color: rgba(255, 242, 196, .8);
+  box-shadow: 0 8px 22px rgba(10, 20, 30, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-plant:hover { background: linear-gradient(160deg, #F7E9BF 0%, #E4C97E 100%); box-shadow: 0 10px 26px rgba(10, 20, 30, .46); }
+}
