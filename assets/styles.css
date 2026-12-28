@@ -2884,3 +2884,51 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .btn-day02:hover { background: linear-gradient(160deg, #F8EAC2 0%, #E3C97C 100%); box-shadow: 0 10px 26px rgba(8, 24, 16, .46); }
 }
+
+/* Featured story card — 특별편 · 국보 승격 기념 (먹빛 슬레이트 #111827 · 딥 그린 #162A22 · 샴페인 골드 #E6C675/#D4AF37) */
+.pr-video-card-feature.pr-feature-gwanghallu {
+  border-color: rgba(230, 198, 117, .55);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(230, 198, 117, .20), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(22, 42, 34, .55), transparent 72%),
+    linear-gradient(160deg, #1B2434 0%, #162A22 55%, #0C1512 100%);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, .08), 0 20px 48px rgba(12, 21, 18, .38);
+}
+.pr-feature-gwanghallu .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(230, 198, 117, .26), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(230, 198, 117, .12), transparent 72%),
+    linear-gradient(165deg, #1A2333 0%, #14251F 55%, #0A1210 100%);
+}
+.pr-gwanghallu-eyebrow {
+  color: #E6C675;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-gwanghallu {
+  gap: 5px;
+  background: linear-gradient(135deg, #F2DCA0 0%, #D4AF37 100%);
+  color: #162A22;
+  letter-spacing: .02em;
+}
+.pr-badge-gwanghallu .icon { color: #162A22; }
+.pr-feature-gwanghallu .pr-video-body h3 { color: #FAF7F0; }
+.pr-feature-gwanghallu .pr-video-body .pr-video-desc { color: rgba(250, 247, 240, .88); }
+.pr-feature-gwanghallu .pr-video-meta > span:not(.pr-badge) { color: rgba(250, 247, 240, .72); }
+.pr-feature-gwanghallu .pr-feature-facts li {
+  border-color: rgba(230, 198, 117, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F4E6BE;
+}
+.btn-gwanghallu {
+  background: linear-gradient(160deg, #F2DCA0 0%, #D4AF37 100%);
+  color: #162A22;
+  font-weight: 800;
+  border-color: rgba(255, 242, 196, .8);
+  box-shadow: 0 8px 22px rgba(8, 16, 14, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-gwanghallu:hover { background: linear-gradient(160deg, #F7E5B4 0%, #E0BC4C 100%); box-shadow: 0 10px 26px rgba(8, 16, 14, .46); }
+}
