@@ -2963,6 +2963,54 @@ a.post-notice:active { transform: scale(.995); }
   .btn-day03:hover { background: linear-gradient(160deg, #F8EAC2 0%, #E3C97C 100%); box-shadow: 0 10px 26px rgba(8, 24, 16, .46); }
 }
 
+/* Featured story card — 현장 비법 도감 · 잎 기부(엽저) 비교 도감 (웜 한지 #F7F1E3 · 딥 포레스트 그린 #173F27 · 샴페인 골드 #E3C97C) */
+.pr-video-card-feature.pr-feature-leafbase {
+  border-color: rgba(227, 201, 124, .62);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(227, 201, 124, .24), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(247, 241, 227, .18), transparent 72%),
+    linear-gradient(160deg, #204F33 0%, #163C26 55%, #0B2114 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(12, 36, 22, .34);
+}
+.pr-feature-leafbase .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(227, 201, 124, .40), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(227, 201, 124, .22), transparent 72%),
+    linear-gradient(165deg, #F7F1E3 0%, #EFE4CC 55%, #D9C8A4 100%);
+}
+.pr-leafbase-eyebrow {
+  color: #E8CF8A;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-leafbase {
+  gap: 5px;
+  background: linear-gradient(135deg, #F7F1E3 0%, #E3C97C 100%);
+  color: #173C26;
+  letter-spacing: .02em;
+}
+.pr-badge-leafbase .icon { color: #173C26; }
+.pr-feature-leafbase .pr-video-body h3 { color: #FDF8E8; }
+.pr-feature-leafbase .pr-video-body .pr-video-desc { color: rgba(253, 248, 232, .88); }
+.pr-feature-leafbase .pr-video-meta > span:not(.pr-badge) { color: rgba(253, 248, 232, .72); }
+.pr-feature-leafbase .pr-feature-facts li {
+  border-color: rgba(227, 201, 124, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F8ECC4;
+}
+.btn-leafbase {
+  background: linear-gradient(160deg, #F7F1E3 0%, #E3C97C 100%);
+  color: #173C26;
+  font-weight: 800;
+  border-color: rgba(255, 242, 196, .8);
+  box-shadow: 0 8px 22px rgba(8, 24, 16, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-leafbase:hover { background: linear-gradient(160deg, #FFFBF0 0%, #EBD48E 100%); box-shadow: 0 10px 26px rgba(8, 24, 16, .46); }
+}
+
 /* Featured story card — 특별편 · 국보 승격 기념 (먹빛 슬레이트 #111827 · 딥 그린 #162A22 · 샴페인 골드 #E6C675/#D4AF37) */
 .pr-video-card-feature.pr-feature-gwanghallu {
   border-color: rgba(230, 198, 117, .55);
