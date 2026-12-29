@@ -3154,3 +3154,51 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .btn-plant:hover { background: linear-gradient(160deg, #F7E9BF 0%, #E4C97E 100%); box-shadow: 0 10px 26px rgba(10, 20, 30, .46); }
 }
+
+/* Featured story card — 지리산골 이야기 · 엄마의 구절초 차 한 잔 (에스프레소 브라운 #2A1D15 · 딥 파인 #1E2A22 · 크림 골드 #DFB86A/#FBF3DF) */
+.pr-video-card-feature.pr-feature-momtea {
+  border-color: rgba(223, 184, 106, .58);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(223, 184, 106, .24), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(58, 96, 74, .34), transparent 72%),
+    linear-gradient(160deg, #33241A 0%, #1F2E25 55%, #0D1913 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(18, 24, 18, .38);
+}
+.pr-feature-momtea .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(223, 184, 106, .42), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(223, 184, 106, .22), transparent 72%),
+    linear-gradient(165deg, #FBF3DF 0%, #EDDFC2 55%, #C9A970 100%);
+}
+.pr-momtea-eyebrow {
+  color: #E8C97A;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-momtea {
+  gap: 5px;
+  background: linear-gradient(135deg, #FBF3DF 0%, #DFB86A 100%);
+  color: #2A1D15;
+  letter-spacing: .02em;
+}
+.pr-badge-momtea .icon { color: #2A1D15; }
+.pr-feature-momtea .pr-video-body h3 { color: #FDF6E6; }
+.pr-feature-momtea .pr-video-body .pr-video-desc { color: rgba(253, 246, 230, .88); }
+.pr-feature-momtea .pr-video-meta > span:not(.pr-badge) { color: rgba(253, 246, 230, .72); }
+.pr-feature-momtea .pr-feature-facts li {
+  border-color: rgba(223, 184, 106, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F6E7C4;
+}
+.btn-momtea {
+  background: linear-gradient(160deg, #FBF3DF 0%, #DFB86A 100%);
+  color: #2A1D15;
+  font-weight: 800;
+  border-color: rgba(255, 242, 196, .8);
+  box-shadow: 0 8px 22px rgba(16, 20, 14, .40);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-momtea:hover { background: linear-gradient(160deg, #FFFBF0 0%, #E8C77F 100%); box-shadow: 0 10px 26px rgba(16, 20, 14, .48); }
+}
