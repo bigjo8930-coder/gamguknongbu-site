@@ -681,6 +681,37 @@
     window.addEventListener('hashchange', prFromHash);
   }
 
+  /* ---------- 9. Resource library filter (resources.html) ---------- */
+  var resRoot = document.querySelector('[data-res-filter-root]');
+  if (resRoot) {
+    var resButtons = Array.prototype.slice.call(resRoot.querySelectorAll('[data-res-filter]'));
+    var resCards = Array.prototype.slice.call(document.querySelectorAll('[data-res-card]'));
+    var resCount = document.querySelector('[data-res-count]');
+    var resEmpty = document.querySelector('[data-res-empty]');
+
+    var resApply = function (filter) {
+      var visible = 0;
+      resButtons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-res-filter') === filter ? 'true' : 'false');
+      });
+      resCards.forEach(function (c) {
+        var cats = (c.getAttribute('data-res-cat') || '').split(/\s+/);
+        var show = filter === 'all' || cats.indexOf(filter) !== -1;
+        c.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (resCount) resCount.textContent = '자료 ' + visible + '건';
+      if (resEmpty) resEmpty.hidden = visible !== 0;
+    };
+
+    resButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        resApply(btn.getAttribute('data-res-filter'));
+      });
+    });
+    resApply('all');
+  }
+
   /* ---------- 6. Back to top ---------- */
   var toTop = document.querySelector('.to-top');
   if (toTop) {
