@@ -1868,6 +1868,7 @@ a.post-notice:active { transform: scale(.995); }
 .op-badge-lak { background: #1E4F47; }
 .op-badge-lafent { background: #5B6B2C; }
 .op-badge-monthly { background: #9A7427; }
+.op-badge-green { background: #2F6E4A; }
 .op-series { font-weight: 700; color: var(--forest); line-height: 1.45; }
 .op-date { color: var(--muted); white-space: nowrap; }
 .op-title {
@@ -1922,6 +1923,18 @@ a.post-notice:active { transform: scale(.995); }
 .op-status-print { background: #F3EFE4; color: #6E5A1E; border: 1px solid #E6DCC2; }
 .op-status-upcoming { background: var(--sage); color: var(--muted); border: 1px solid var(--line); }
 .op-latest { display: grid; gap: 12px; }
+
+/* Featured interview card (매거진 그린 인터뷰) */
+.op-author-feature .op-author-head { border-bottom-color: var(--gold); }
+.op-card-feature { border-color: rgba(138, 109, 31, .35); box-shadow: 0 10px 28px rgba(24, 36, 28, .08); }
+.op-card-links { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.op-link-ghost { background: #fff; color: var(--forest); border: 1px solid rgba(31, 74, 46, .35); }
+@media (hover: hover) and (pointer: fine) {
+  .op-link-ghost:hover { background: var(--sage); }
+}
+@media (max-width: 640px) {
+  .op-card-links { display: flex; width: 100%; }
+}
 
 @media (hover: hover) and (pointer: fine) {
   .op-pill:hover { border-color: rgba(31, 74, 46, .45); }
