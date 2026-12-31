@@ -2976,6 +2976,54 @@ a.post-notice:active { transform: scale(.995); }
   .btn-day03:hover { background: linear-gradient(160deg, #F8EAC2 0%, #E3C97C 100%); box-shadow: 0 10px 26px rgba(8, 24, 16, .46); }
 }
 
+/* Featured story card — 2026 피날레 · 겨울 사색 · STORY SHORTS 16탄 (Deep Forest Green #1F3B2F · Champagne Gold #D9B15F) */
+.pr-video-card-feature.pr-feature-finale {
+  border-color: rgba(217, 177, 95, .58);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(217, 177, 95, .28), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(31, 59, 47, .24), transparent 72%),
+    linear-gradient(160deg, #27473A 0%, #1A342A 55%, #0A1410 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(10, 20, 16, .36);
+}
+.pr-feature-finale .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(217, 177, 95, .34), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(217, 177, 95, .18), transparent 72%),
+    linear-gradient(165deg, #1F3B2F 0%, #14291F 55%, #08130E 100%);
+}
+.pr-finale-eyebrow {
+  color: #E3C27A;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-finale {
+  gap: 5px;
+  background: linear-gradient(135deg, #F0D696 0%, #D9B15F 100%);
+  color: #173226;
+  letter-spacing: .02em;
+}
+.pr-badge-finale .icon { color: #173226; }
+.pr-feature-finale .pr-video-body h3 { color: #FBF8F1; }
+.pr-feature-finale .pr-video-body .pr-video-desc { color: rgba(251, 248, 241, .88); }
+.pr-feature-finale .pr-video-meta > span:not(.pr-badge) { color: rgba(251, 248, 241, .72); }
+.pr-feature-finale .pr-feature-facts li {
+  border-color: rgba(240, 214, 150, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F6E6BE;
+}
+.btn-finale {
+  background: linear-gradient(160deg, #F0D696 0%, #D9B15F 100%);
+  color: #173226;
+  font-weight: 800;
+  border-color: rgba(255, 244, 210, .8);
+  box-shadow: 0 8px 22px rgba(8, 20, 14, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-finale:hover { background: linear-gradient(160deg, #F6E0A8 0%, #E2BF70 100%); box-shadow: 0 10px 26px rgba(8, 20, 14, .46); }
+}
+
 /* Featured story card — 30일 연작 Story Shorts 15탄 / DAY 05 of 30 · 구절초 신품종 27종 (Deep Forest Green #1F4A2E · Champagne Gold #E8CF8A) */
 .pr-video-card-feature.pr-feature-day05 {
   border-color: rgba(232, 207, 138, .55);
