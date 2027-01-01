@@ -4036,3 +4036,18 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .btn-lego2:hover { background: linear-gradient(160deg, #FFD09A 0%, #F79B3F 100%); box-shadow: 0 10px 26px rgba(8, 14, 32, .46); }
 }
+
+/* 에세이 이전/다음 화 내비게이션 · 다음 화 예고 링크 카드 */
+.essay-article .post-body a.essay-next-link { display: block; color: inherit; text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.essay-article .post-body a.essay-next-link:active { transform: scale(.99); }
+@media (hover: hover) and (pointer: fine) {
+  .essay-article .post-body a.essay-next-link:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+}
+.essay-article .post-body .essay-next-go { margin-top: 12px; font-size: .92rem; font-weight: 800; color: var(--forest); }
+.post-nav-link.is-disabled { background: transparent; border: 1px dashed var(--line); box-shadow: none; cursor: default; }
+.post-nav-link.is-disabled .post-nav-dir, .post-nav-link.is-disabled .post-nav-title { color: var(--muted); }
+.post-nav-link.is-disabled:active { transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .post-nav-link.is-disabled:hover { transform: none; box-shadow: none; }
+}
+.post-nav-note { font-size: .8rem; font-weight: 700; color: var(--muted); }
