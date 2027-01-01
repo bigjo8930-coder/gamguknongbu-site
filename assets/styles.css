@@ -3892,3 +3892,99 @@ a.post-notice:active { transform: scale(.995); }
   .recap-table { font-size: .9rem; }
   .recap-table thead th, .recap-table tbody th, .recap-table tbody td { padding: 10px 12px; }
 }
+
+
+/* Featured story cards — 레고로 쉽게 배우는 24절기 상편(봄·여름) · 하편(가을·겨울) · STORY SHORTS 20~21탄 · Deep Navy #1A2A50 · Toy Yellow #FFCD34 · Autumn Orange #F08822 */
+.pr-video-card-feature.pr-feature-lego1 {
+  border-color: rgba(255, 205, 52, .58);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(70, 174, 92, .30), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(44, 152, 230, .28), transparent 72%),
+    linear-gradient(160deg, #23407A 0%, #1A2A50 55%, #0B1428 100%);
+  box-shadow: 0 1px 2px rgba(16, 24, 48, .06), 0 20px 48px rgba(8, 14, 32, .38);
+}
+.pr-feature-lego1 .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(255, 205, 52, .30), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(70, 174, 92, .22), transparent 72%),
+    linear-gradient(165deg, #1A2A50 0%, #121F3C 55%, #070E1E 100%);
+}
+.pr-lego1-eyebrow {
+  color: #FFD95A;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-lego1 {
+  gap: 5px;
+  background: linear-gradient(135deg, #FFE07A 0%, #FFCD34 100%);
+  color: #1A2A50;
+  letter-spacing: .02em;
+}
+.pr-badge-lego1 .icon { color: #1A2A50; }
+.pr-feature-lego1 .pr-video-body h3 { color: #FFF9EB; }
+.pr-feature-lego1 .pr-video-body .pr-video-desc { color: rgba(255, 249, 235, .88); }
+.pr-feature-lego1 .pr-video-meta > span:not(.pr-badge) { color: rgba(255, 249, 235, .72); }
+.pr-feature-lego1 .pr-feature-facts li {
+  border-color: rgba(255, 224, 122, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #FFE9A8;
+}
+.btn-lego1 {
+  background: linear-gradient(160deg, #FFE07A 0%, #FFCD34 100%);
+  color: #1A2A50;
+  font-weight: 800;
+  border-color: rgba(255, 244, 200, .8);
+  box-shadow: 0 8px 22px rgba(8, 14, 32, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-lego1:hover { background: linear-gradient(160deg, #FFE99C 0%, #FFD75A 100%); box-shadow: 0 10px 26px rgba(8, 14, 32, .46); }
+}
+
+.pr-video-card-feature.pr-feature-lego2 {
+  border-color: rgba(240, 136, 34, .58);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(240, 136, 34, .30), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(90, 140, 214, .26), transparent 72%),
+    linear-gradient(160deg, #2A3350 0%, #1A2238 55%, #0A1020 100%);
+  box-shadow: 0 1px 2px rgba(16, 24, 48, .06), 0 20px 48px rgba(8, 14, 32, .38);
+}
+.pr-feature-lego2 .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(240, 136, 34, .32), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(90, 140, 214, .22), transparent 72%),
+    linear-gradient(165deg, #1E2A48 0%, #141D36 55%, #070D1C 100%);
+}
+.pr-lego2-eyebrow {
+  color: #FFB866;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-lego2 {
+  gap: 5px;
+  background: linear-gradient(135deg, #FFC078 0%, #F08822 100%);
+  color: #1A2238;
+  letter-spacing: .02em;
+}
+.pr-badge-lego2 .icon { color: #1A2238; }
+.pr-feature-lego2 .pr-video-body h3 { color: #FFF9EB; }
+.pr-feature-lego2 .pr-video-body .pr-video-desc { color: rgba(255, 249, 235, .88); }
+.pr-feature-lego2 .pr-video-meta > span:not(.pr-badge) { color: rgba(255, 249, 235, .72); }
+.pr-feature-lego2 .pr-feature-facts li {
+  border-color: rgba(255, 192, 120, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #FFD9AE;
+}
+.btn-lego2 {
+  background: linear-gradient(160deg, #FFC078 0%, #F08822 100%);
+  color: #1A2238;
+  font-weight: 800;
+  border-color: rgba(255, 234, 210, .8);
+  box-shadow: 0 8px 22px rgba(8, 14, 32, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-lego2:hover { background: linear-gradient(160deg, #FFD09A 0%, #F79B3F 100%); box-shadow: 0 10px 26px rgba(8, 14, 32, .46); }
+}
