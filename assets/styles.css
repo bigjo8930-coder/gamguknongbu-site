@@ -3873,3 +3873,22 @@ a.post-notice:active { transform: scale(.995); }
 @media (hover: hover) and (pointer: fine) {
   .btn-fertilizer:hover { background: linear-gradient(160deg, #F6E0A8 0%, #E2BF70 100%); box-shadow: 0 10px 26px rgba(8, 20, 14, .46); }
 }
+
+/* ---------- Post 8 — 2026 결산 · 기록 (community.html · posts/post-8.html) ---------- */
+.badge-recap { background: #F4E8C8; color: #6F5311; }
+.post-notice[href="posts/post-8.html"] .post-notice-media img { object-position: 50% 0%; }
+.recap-card .photo-open img { aspect-ratio: auto; }
+.recap-card figcaption { color: var(--muted); font-size: .84rem; line-height: 1.5; margin-top: 8px; }
+.recap-table-wrap { margin-top: 1.1em; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 14px; box-shadow: var(--shadow-sm); }
+.recap-table { width: 100%; min-width: 300px; border-collapse: collapse; background: var(--white); font-size: .95rem; line-height: 1.55; }
+.recap-table thead th { padding: 11px 16px; background: var(--forest); color: #fff; font-size: .82rem; font-weight: 800; letter-spacing: .02em; text-align: left; }
+.recap-table tbody th, .recap-table tbody td { padding: 11px 16px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(31, 74, 46, .1); }
+.recap-table tbody tr:last-child th, .recap-table tbody tr:last-child td { border-bottom: 0; }
+.recap-table tbody th { width: 32%; color: var(--forest); font-weight: 800; }
+.recap-table tbody td { font-variant-numeric: tabular-nums; color: var(--ink); font-weight: 600; }
+.recap-table tbody td small { display: block; margin-top: 2px; color: var(--muted); font-size: .8rem; font-weight: 500; }
+.recap-table tbody td.num { font-weight: 800; }
+@media (max-width: 480px) {
+  .recap-table { font-size: .9rem; }
+  .recap-table thead th, .recap-table tbody th, .recap-table tbody td { padding: 10px 12px; }
+}
