@@ -3874,6 +3874,54 @@ a.post-notice:active { transform: scale(.995); }
   .btn-fertilizer:hover { background: linear-gradient(160deg, #F6E0A8 0%, #E2BF70 100%); box-shadow: 0 10px 26px rgba(8, 20, 14, .46); }
 }
 
+/* Featured story card — 50만 뷰 공략 1호작 · 국화과 삽목, 세 숫자만 기억하세요 (STORY SHORTS 22탄) · Deep Forest Green #1F3B2F · Champagne Gold #D9B15F */
+.pr-video-card-feature.pr-feature-cutting {
+  border-color: rgba(217, 177, 95, .58);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(217, 177, 95, .28), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(31, 59, 47, .24), transparent 72%),
+    linear-gradient(160deg, #27473A 0%, #1A342A 55%, #0A1410 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(10, 20, 16, .36);
+}
+.pr-feature-cutting .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(217, 177, 95, .34), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(217, 177, 95, .18), transparent 72%),
+    linear-gradient(165deg, #1F3B2F 0%, #14291F 55%, #08130E 100%);
+}
+.pr-cutting-eyebrow {
+  color: #E3C27A;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-cutting {
+  gap: 5px;
+  background: linear-gradient(135deg, #F0D696 0%, #D9B15F 100%);
+  color: #173226;
+  letter-spacing: .02em;
+}
+.pr-badge-cutting .icon { color: #173226; }
+.pr-feature-cutting .pr-video-body h3 { color: #FBF8F1; }
+.pr-feature-cutting .pr-video-body .pr-video-desc { color: rgba(251, 248, 241, .88); }
+.pr-feature-cutting .pr-video-meta > span:not(.pr-badge) { color: rgba(251, 248, 241, .72); }
+.pr-feature-cutting .pr-feature-facts li {
+  border-color: rgba(240, 214, 150, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F6E6BE;
+}
+.btn-cutting {
+  background: linear-gradient(160deg, #F0D696 0%, #D9B15F 100%);
+  color: #173226;
+  font-weight: 800;
+  border-color: rgba(255, 244, 210, .8);
+  box-shadow: 0 8px 22px rgba(8, 20, 14, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-cutting:hover { background: linear-gradient(160deg, #F6E0A8 0%, #E2BF70 100%); box-shadow: 0 10px 26px rgba(8, 20, 14, .46); }
+}
+
 /* ---------- Post 8 — 2026 결산 · 기록 (community.html · posts/post-8.html) ---------- */
 .badge-recap { background: #F4E8C8; color: #6F5311; }
 .post-notice[href="posts/post-8.html"] .post-notice-media img { object-position: 50% 0%; }
