@@ -3826,6 +3826,54 @@ a.post-notice:active { transform: scale(.995); }
 }
 
 
+/* Featured story card — 한파 특집 · 한파 경보! 사람 vs 지리산 감국 (STORY SHORTS 24탄 · 2027.01.02) · Ice Blue #24649A · Deep Forest Green #1F3B2F · Warm Paper #F7F1E5 */
+.pr-video-card-feature.pr-feature-coldwave {
+  border-color: rgba(114, 168, 214, .58);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(36, 100, 154, .42), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(31, 59, 47, .34), transparent 72%),
+    linear-gradient(160deg, #24445E 0%, #1A3347 55%, #0A1620 100%);
+  box-shadow: 0 1px 2px rgba(24, 36, 28, .06), 0 20px 48px rgba(10, 20, 16, .38);
+}
+.pr-feature-coldwave .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(114, 168, 214, .38), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(217, 177, 95, .18), transparent 72%),
+    linear-gradient(165deg, #1B3A52 0%, #12283A 55%, #07121C 100%);
+}
+.pr-coldwave-eyebrow {
+  color: #A9D0F2;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-coldwave {
+  gap: 5px;
+  background: linear-gradient(135deg, #D6EBFB 0%, #8FBDE4 100%);
+  color: #10304A;
+  letter-spacing: .02em;
+}
+.pr-badge-coldwave .icon { color: #10304A; }
+.pr-feature-coldwave .pr-video-body h3 { color: #F7F1E5; }
+.pr-feature-coldwave .pr-video-body .pr-video-desc { color: rgba(247, 241, 229, .88); }
+.pr-feature-coldwave .pr-video-meta > span:not(.pr-badge) { color: rgba(247, 241, 229, .72); }
+.pr-feature-coldwave .pr-feature-facts li {
+  border-color: rgba(169, 208, 242, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #DCEBF8;
+}
+.btn-coldwave {
+  background: linear-gradient(160deg, #D6EBFB 0%, #8FBDE4 100%);
+  color: #10304A;
+  font-weight: 800;
+  border-color: rgba(226, 240, 252, .8);
+  box-shadow: 0 8px 22px rgba(6, 16, 26, .40);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-coldwave:hover { background: linear-gradient(160deg, #E4F2FD 0%, #A2CAEA 100%); box-shadow: 0 10px 26px rgba(6, 16, 26, .48); }
+}
+
 /* Featured story card — 30일 연작 Story Shorts 23탄 / DAY 07 of 30 · 더 나은 실패를 하자 (Deep Forest Green #1F3B2F · Warm Ivory #FBF8F1 · Champagne Gold #D9B15F) */
 .pr-video-card-feature.pr-feature-day07 {
   border-color: rgba(217, 177, 95, .58);
