@@ -3970,6 +3970,54 @@ a.post-notice:active { transform: scale(.995); }
   .btn-fertilizer:hover { background: linear-gradient(160deg, #F6E0A8 0%, #E2BF70 100%); box-shadow: 0 10px 26px rgba(8, 20, 14, .46); }
 }
 
+/* Featured story card — 국화과 번식 2탄 포기나누기(분주) (100% 실사 · STORY SHORTS 28탄 · 2027.01.03) · Deep Forest Green #1F3B2F · Warm Ivory #FBF8F1 · Champagne Gold #D9B15F */
+.pr-video-card-feature.pr-feature-division {
+  border-color: rgba(217, 177, 95, .58);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(217, 177, 95, .28), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(90, 140, 108, .34), transparent 72%),
+    linear-gradient(160deg, #24483A 0%, #1B352A 55%, #0F2119 100%);
+  box-shadow: 0 1px 2px rgba(10, 20, 15, .06), 0 20px 48px rgba(8, 20, 14, .40);
+}
+.pr-feature-division .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(217, 177, 95, .30), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(90, 140, 108, .40), transparent 72%),
+    linear-gradient(165deg, #1F3B2F 0%, #152B21 55%, #0B1912 100%);
+}
+.pr-division-eyebrow {
+  color: #EBD092;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-division {
+  gap: 5px;
+  background: linear-gradient(135deg, #F2DCA4 0%, #D9B15F 100%);
+  color: #1F3B2F;
+  letter-spacing: .02em;
+}
+.pr-badge-division .icon { color: #1F3B2F; }
+.pr-feature-division .pr-video-body h3 { color: #FBF8F1; }
+.pr-feature-division .pr-video-body .pr-video-desc { color: rgba(251, 248, 241, .88); }
+.pr-feature-division .pr-video-meta > span:not(.pr-badge) { color: rgba(251, 248, 241, .72); }
+.pr-feature-division .pr-feature-facts li {
+  border-color: rgba(231, 204, 143, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F7E6BD;
+}
+.btn-division {
+  background: linear-gradient(160deg, #F2DCA4 0%, #D9B15F 100%);
+  color: #1F3B2F;
+  font-weight: 800;
+  border-color: rgba(255, 244, 214, .8);
+  box-shadow: 0 8px 22px rgba(8, 20, 14, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-division:hover { background: linear-gradient(160deg, #F7E5B4 0%, #E2C377 100%); box-shadow: 0 10px 26px rgba(8, 20, 14, .46); }
+}
+
 /* Featured story card — 가을 단풍 댑싸리 (100% 실사 · STORY SHORTS 27탄 · 2027.01.03) · Wine #9C1656 · Deep Wine #4A0B2B · Champagne Gold #E2C078 */
 .pr-video-card-feature.pr-feature-kochia {
   border-color: rgba(226, 192, 120, .58);
