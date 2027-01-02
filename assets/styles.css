@@ -3970,6 +3970,54 @@ a.post-notice:active { transform: scale(.995); }
   .btn-fertilizer:hover { background: linear-gradient(160deg, #F6E0A8 0%, #E2BF70 100%); box-shadow: 0 10px 26px rgba(8, 20, 14, .46); }
 }
 
+/* Featured story card — 가을 단풍 댑싸리 (100% 실사 · STORY SHORTS 27탄 · 2027.01.03) · Wine #9C1656 · Deep Wine #4A0B2B · Champagne Gold #E2C078 */
+.pr-video-card-feature.pr-feature-kochia {
+  border-color: rgba(226, 192, 120, .58);
+  background:
+    radial-gradient(620px 320px at 100% 0%, rgba(226, 192, 120, .26), transparent 70%),
+    radial-gradient(420px 280px at 0% 100%, rgba(156, 22, 86, .42), transparent 72%),
+    linear-gradient(160deg, #5A1133 0%, #3A0A22 55%, #1A0410 100%);
+  box-shadow: 0 1px 2px rgba(24, 12, 18, .06), 0 20px 48px rgba(26, 4, 16, .40);
+}
+.pr-feature-kochia .pr-feature-stage {
+  background:
+    radial-gradient(300px 220px at 50% 0%, rgba(226, 192, 120, .30), transparent 72%),
+    radial-gradient(240px 220px at 0% 100%, rgba(156, 22, 86, .45), transparent 72%),
+    linear-gradient(165deg, #4A0B2B 0%, #2E0719 55%, #16030C 100%);
+}
+.pr-kochia-eyebrow {
+  color: #EBCB86;
+  font-family: var(--font-serif);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .18em;
+}
+.pr-badge-kochia {
+  gap: 5px;
+  background: linear-gradient(135deg, #F2DCA4 0%, #DDB765 100%);
+  color: #5A1133;
+  letter-spacing: .02em;
+}
+.pr-badge-kochia .icon { color: #5A1133; }
+.pr-feature-kochia .pr-video-body h3 { color: #FBF8F1; }
+.pr-feature-kochia .pr-video-body .pr-video-desc { color: rgba(251, 248, 241, .88); }
+.pr-feature-kochia .pr-video-meta > span:not(.pr-badge) { color: rgba(251, 248, 241, .72); }
+.pr-feature-kochia .pr-feature-facts li {
+  border-color: rgba(236, 205, 140, .45);
+  background: rgba(255, 255, 255, .08);
+  color: #F7E6BD;
+}
+.btn-kochia {
+  background: linear-gradient(160deg, #F2DCA4 0%, #DDB765 100%);
+  color: #4A0B2B;
+  font-weight: 800;
+  border-color: rgba(255, 244, 214, .8);
+  box-shadow: 0 8px 22px rgba(26, 4, 16, .38);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-kochia:hover { background: linear-gradient(160deg, #F7E5B4 0%, #E4C377 100%); box-shadow: 0 10px 26px rgba(26, 4, 16, .46); }
+}
+
 /* Featured story card — 가정원예 추천 · 메리골드 스완 (100% 실사 · STORY SHORTS 26탄 · 2027.01.02) · Deep Forest Green #1F3B2F · Warm Ivory #FBF8F1 · Champagne Gold #D9B15F */
 .pr-video-card-feature.pr-feature-marigold {
   border-color: rgba(217, 177, 95, .58);
